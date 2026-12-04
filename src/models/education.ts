@@ -94,6 +94,7 @@ function dateToString(date?: Date)
         return '';
     }
     
-    var year = date.getFullYear();
+    // 'YYYY-MM-DD' parses as UTC midnight; read the year in UTC to avoid a local-timezone shift.
+    var year = date.getUTCFullYear();
     return `${year}`;
 }

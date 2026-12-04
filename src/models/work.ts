@@ -104,9 +104,11 @@ export class ResumeWorkImpl implements ResumeWork
     }
 }
 
+// Dates come from YAML as 'YYYY-MM-DD', which `new Date()` parses as UTC midnight.
+// Format in UTC so the month/year don't shift back by one in timezones west of UTC.
 function dateToString(date: Date)
 {
-    var year = date.getFullYear();
-    var month = date.toLocaleString('default', { month: 'short' });
+    var year = date.getUTCFullYear();
+    var month = date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
     return `${month}, ${year}`;
 }
